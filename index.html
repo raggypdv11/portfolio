@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Developer Portfolio</title>
+
+<!-- Google Font (unique choice) -->
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0f0f1a;
+  --text: #ffffff;
+  --accent: #7f5af0;
+  --card: #1a1a2e;
+  --hover: #2a2a40;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  scroll-behavior: smooth;
+}
+
+/* ===== HERO ===== */
+.hero {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 40px;
+}
+
+.hero h1 {
+  font-size: 3rem;
+}
+
+.hero h2 {
+  color: var(--accent);
+  margin: 10px 0;
+}
+
+.tagline {
+  font-size: 1.2rem;
+  border-right: 2px solid var(--accent);
+  white-space: nowrap;
+  overflow: hidden;
+  width: 0;
+  animation: typing 4s steps(30) infinite alternate;
+}
+
+@keyframes typing {
+  from { width: 0 }
+  to { width: 260px }
+}
+
+/* ===== SECTION ===== */
+section {
+  padding: 80px 40px;
+}
+
+h3 {
+  font-size: 2rem;
+  margin-bottom: 20px;
+  color: var(--accent);
+}
+
+/* ===== ABOUT ===== */
+.about p {
+  max-width: 600px;
+  line-height: 1.6;
+}
+
+/* ===== SKILLS ===== */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 20px;
+}
+
+.skill {
+  background: var(--card);
+  padding: 20px;
+  text-align: center;
+  border-radius: 12px;
+  transition: 0.3s;
+}
+
+.skill:hover {
+  background: var(--hover);
+  transform: translateY(-5px);
+}
+
+/* ===== PROJECTS ===== */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.project {
+  background: var(--card);
+  padding: 20px;
+  border-radius: 12px;
+  transition: 0.3s;
+}
+
+.project:hover {
+  transform: scale(1.03);
+}
+
+.project a {
+  display: inline-block;
+  margin-right: 10px;
+  margin-top: 10px;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+/* ===== CONTACT ===== */
+.contact a {
+  color: var(--accent);
+  display: block;
+  margin: 10px 0;
+  text-decoration: none;
+}
+
+/* ===== SCROLL ANIMATION ===== */
+.fade-in {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: 1s;
+}
+
+.fade-in.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 600px) {
+  .hero h1 {
+    font-size: 2rem;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <h1>Your Name</h1>
+  <h2>Software Developer</h2>
+  <p class="tagline">I build modern web experiences...</p>
+</section>
+
+<!-- ABOUT -->
+<section class="about fade-in">
+  <h3>About Me</h3>
+  <p>
+    I am a passionate software developer focused on building responsive,
+    user-friendly web applications. I enjoy turning ideas into real-world solutions.
+  </p>
+</section>
+
+<!-- SKILLS -->
+<section class="fade-in">
+  <h3>Skills</h3>
+  <div class="skills-grid">
+    <div class="skill">HTML</div>
+    <div class="skill">CSS</div>
+    <div class="skill">JavaScript</div>
+    <div class="skill">Python</div>
+    <div class="skill">SQL</div>
+    <div class="skill">Git</div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="fade-in">
+  <h3>Projects</h3>
+  <div class="projects-grid">
+
+    <div class="project">
+      <h4>Project One</h4>
+      <p>Short description of your project.</p>
+      <a href="#">GitHub</a>
+      <a href="#">Live Demo</a>
+    </div>
+
+    <div class="project">
+      <h4>Project Two</h4>
+      <p>Short description of your project.</p>
+      <a href="#">GitHub</a>
+      <a href="#">Live Demo</a>
+    </div>
+
+    <div class="project">
+      <h4>Project Three</h4>
+      <p>Short description of your project.</p>
+      <a href="#">GitHub</a>
+      <a href="#">Live Demo</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact fade-in">
+  <h3>Contact</h3>
+  <a href="mailto:your@email.com">your@email.com</a>
+  <a href="#">GitHub</a>
+  <a href="#">LinkedIn</a>
+  <a href="#">Twitter</a>
+</section>
+
+<script>
+// Scroll animation
+const elements = document.querySelectorAll('.fade-in');
+
+window.addEventListener('scroll', () => {
+  elements.forEach(el => {
+    const position = el.getBoundingClientRect().top;
+    if(position < window.innerHeight - 100){
+      el.classList.add('show');
+    }
+  });
+});
+</script>
+
+</body>
+</html>
